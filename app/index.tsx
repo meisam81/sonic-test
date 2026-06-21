@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { setAudioModeAsync } from 'expo-audio';
-import * as MediaLibrary from 'expo-media-library';
+import { requestPermissionsAsync, Query, AssetField, MediaType } from 'expo-media-library';
 
 export default function Home() {
   const [status, setStatus] = useState('Loading...');
@@ -17,16 +17,16 @@ export default function Home() {
         console.log('Audio mode set OK');
 
         // Test expo-media-library permissions
-        const perm = await MediaLibrary.requestPermissionsAsync();
+        const perm = await requestPermissionsAsync();
         console.log('MediaLibrary permissions:', perm.status);
 
-        // Test getting assets
+        // Test getting assets (new class-based API)
         if (perm.status === 'granted') {
-          const assets = await MediaLibrary.getAssetsAsync({
-            first: 10,
-            mediaType: 'audio',
-          });
-          console.log('Got assets:', assets.assets.length);
+          const assets = await new Query()
+            .eq(AssetField.MEDIA_TYPE, MediaType.AUDIO)
+            .limit(10)
+            .exe();
+          console.log('Got assets:', assets.length);
         }
 
         setStatus('Step 2: Audio + MediaLibrary work!');
