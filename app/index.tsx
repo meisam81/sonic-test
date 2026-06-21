@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
-import { Audio } from 'expo-audio';
+import { setAudioModeAsync } from 'expo-audio';
 import * as MediaLibrary from 'expo-media-library';
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
     (async () => {
       try {
         // Test expo-audio
-        await Audio.setAudioModeAsync({
+        await setAudioModeAsync({
           shouldPlayInBackground: false,
           playsInSilentMode: true,
         });
