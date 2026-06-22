@@ -23,20 +23,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router",
-      [
-        "expo-audio",
-        {
-          "microphonePermission": false
-        }
-      ],
-      [
-        "expo-media-library",
-        {
-          "photosPermission": false,
-          "saveToLibraryPermission": false
-        }
-      ]
+      "expo-router"
     ]
   }
 }
