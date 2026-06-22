@@ -31,6 +31,12 @@ jobs:
       - name: Expo prebuild
         run: npx expo prebuild --platform android --clean
 
+      - name: Pin Gradle to 8.x (SDK 56 prebuild generates 9.x which crashes RN)
+        run: |
+          sed -i 's|gradle-9.*-bin.zip|gradle-8.13-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+          echo "Pinned gradle version:"
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Build Release APK
         working-directory: android
         env:
